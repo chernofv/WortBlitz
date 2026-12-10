@@ -92,4 +92,16 @@ main { flex: 1; overflow-y: auto; padding: 16px; max-width: 560px; width: 100%; 
 .chat-form input { flex: 1; }
 #tab-chat:has(#chat-thread-view:not(.hidden)) { height: 100%; }
 
+/* Install button and help */
+.top-right { display: flex; align-items: center; gap: 8px; }
+.install-btn { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.install-small { padding: 5px 10px; font-size: 14px; border-radius: 99px; }
+.install-big { width: 100%; margin-top: 14px; padding: 12px; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: flex-end; justify-content: center; z-index: 20; padding: 16px; }
+.modal-card { background: var(--card); border-radius: 20px; padding: 24px 20px; width: 100%; max-width: 400px; text-align: center; display: grid; gap: 12px; margin-bottom: env(safe-area-inset-bottom); }
+.modal-icon { width: 64px; height: 64px; border-radius: 14px; margin: 0 auto; }
+#install-steps { text-align: left; }
+#install-steps ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+#install-steps p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+
 .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; max-width: 90%; z-index: 10; }

@@ -29,6 +29,7 @@
         <button class="primary" type="submit">Start playing</button>
         <p id="join-error" class="error"></p>
       </form>
+      <button type="button" class="install-btn install-big hidden">📲 Download the app</button>
     </div>
   </section>
 
@@ -36,7 +37,10 @@
   <section id="app" class="screen hidden">
     <header class="top">
       <span class="brand">⚡ WortBlitz</span>
-      <span id="me-score" class="pill">0 pts</span>
+      <span class="top-right">
+        <button type="button" class="install-btn install-small hidden">📲 Get app</button>
+        <span id="me-score" class="pill">0 pts</span>
+      </span>
     </header>
 
     <main>
@@ -89,6 +93,16 @@
       <button data-tab="chat">💬<span>Chat</span><i id="unread-dot" class="dot hidden"></i></button>
     </nav>
   </section>
+
+  <!-- Install instructions, for browsers that cannot install with one tap -->
+  <div id="install-help" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <div class="modal-card">
+      <img src="/icon-192.png" alt="" class="modal-icon">
+      <h2 id="install-title">Install WortBlitz</h2>
+      <div id="install-steps"></div>
+      <button type="button" id="install-close" class="primary">Got it</button>
+    </div>
+  </div>
 
   <div id="toast" class="toast hidden"></div>
   <script src="/app.js"></script>

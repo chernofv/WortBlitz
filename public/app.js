@@ -230,6 +230,64 @@ function connectEvents() {
   es.addEventListener('msg', (e) => onMessage(JSON.parse(e.data)));
 }
 
+// ---------- install as an app ----------
+// The buttons show only in a normal browser tab, never inside the installed app.
+const install = { prompt: null };
+const isInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(ua);
+
+function updateInstallButtons() {
+  const show = !isInstalled();
+  document.querySelectorAll('.install-btn').forEach((b) => b.classList.toggle('hidden', !show));
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();          // keep Chrome's own banner away; our button uses this prompt instead
+  install.prompt = e;
+  updateInstallButtons();
+});
+window.addEventListener('appinstalled', () => {
+  install.prompt = null;
+  document.querySelectorAll('.install-btn').forEach((b) => b.classList.add('hidden'));
+  toast('WortBlitz is installed. Open it from your home screen.');
+});
+
+function installSteps() {
+  if (isIOS) {
+    return `<ol>
+      <li>Tap the <b>Share</b> button <span aria-hidden="true">(□↑)</span> in the browser bar.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>. WortBlitz is now on your home screen.</li></ol>
+      <p style="margin-top:10px">If you don't see “Add to Home Screen”, open this page in <b>Safari</b>.</p>`;
+  }
+  if (isAndroid) {
+    return `<ol>
+      <li>Tap the browser menu <b>⋮</b> (top right).</li>
+      <li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li>
+      <li>Confirm. WortBlitz is now on your home screen.</li></ol>`;
+  }
+  return `<ol>
+      <li>In Chrome or Edge, click the install icon <b>⊕</b> at the right end of the address bar,
+          or open the browser menu and choose <b>Install WortBlitz</b>.</li>
+      <li>Confirm. WortBlitz opens in its own window.</li></ol>
+      <p style="margin-top:10px">On a phone it works best: open this same link there.</p>`;
+}
+async function onInstallClick() {
+  if (install.prompt) {
+    install.prompt.prompt();   // the browser's own one-tap install dialog
+    const { outcome } = await install.prompt.userChoice;
+    install.prompt = null;
+    if (outcome === 'accepted') return;
+  }
+  $('install-steps').innerHTML = installSteps();
+  $('install-help').classList.remove('hidden');
+}
+document.querySelectorAll('.install-btn').forEach((b) => (b.onclick = onInstallClick));
+$('install-close').onclick = () => $('install-help').classList.add('hidden');
+$('install-help').onclick = (e) => { if (e.target.id === 'install-help') $('install-help').classList.add('hidden'); };
+updateInstallButtons();
+
 // ---------- start ----------
 async function startApp() {
   $('join').classList.add('hidden');
