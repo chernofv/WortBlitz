@@ -1,0 +1,12 @@
+{
+  "name": "wortblitz",
+  "version": "1.0.0",
+  "description": "WortBlitz: a tiny online vocabulary game with a leaderboard and chat",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
