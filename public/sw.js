@@ -1,7 +1,7 @@
 // Minimal service worker: lets phones install WortBlitz as an app and opens the shell offline.
 // The game itself needs a connection (scores and chat live on the server).
-const CACHE = 'wortblitz-v1';
-const SHELL = ['/', '/index.html', '/style.css', '/app.js', '/icon.svg', '/manifest.webmanifest'];
+const CACHE = 'wortblitz-v2';
+const SHELL = ['/', '/index.html', '/style.css', '/app.js', '/icon.svg', '/icon-192.png', '/icon-512.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
